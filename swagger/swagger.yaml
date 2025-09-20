@@ -1,0 +1,158 @@
+openapi: 3.0.0
+info:
+  title: Supplier-Product API
+  version: 1.0.0
+  description: API CRUD cho quản lý Nhà cung cấp và Sản phẩm
+
+servers:
+  - url: http://localhost:3000
+
+paths:
+  /suppliers:
+    get:
+      summary: Lấy danh sách nhà cung cấp
+      responses:
+        "200":
+          description: OK
+    post:
+      summary: Tạo nhà cung cấp mới
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Supplier"
+      responses:
+        "201":
+          description: Created
+
+  /suppliers/{id}:
+    get:
+      summary: Lấy thông tin nhà cung cấp theo ID
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+      responses:
+        "200":
+          description: OK
+    put:
+      summary: Cập nhật nhà cung cấp
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Supplier"
+      responses:
+        "200":
+          description: Updated
+    delete:
+      summary: Xóa nhà cung cấp
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+      responses:
+        "200":
+          description: Deleted
+
+  /products:
+    get:
+      summary: Lấy danh sách sản phẩm
+      responses:
+        "200":
+          description: OK
+    post:
+      summary: Tạo sản phẩm mới
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Product"
+      responses:
+        "201":
+          description: Created
+
+  /products/{id}:
+    get:
+      summary: Lấy thông tin sản phẩm theo ID
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+      responses:
+        "200":
+          description: OK
+    put:
+      summary: Cập nhật sản phẩm
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Product"
+      responses:
+        "200":
+          description: Updated
+    delete:
+      summary: Xóa sản phẩm
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+      responses:
+        "200":
+          description: Deleted
+
+components:
+  schemas:
+    Supplier:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Công ty ABC
+        address:
+          type: string
+          example: 123 Đường XYZ, Hà Nội
+        phone:
+          type: string
+          example: "0123456789"
+
+    Product:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Sản phẩm A
+        address:
+          type: string
+          example: Kho Hà Nội
+        phone:
+          type: string
+          example: "0987654321"
+        supplierId:
+          type: string
+          example: 651234abcd5678ef9012gh34
